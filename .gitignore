@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+dist/
+__pycache__/
+*.log
+logs/
+reports/
+.DS_Store
+
+# 密钥与本地实例配置（永不入库）
+master.key
+dsc.env
+backup.env
+deploy/local/aio/
+deploy/local/aio-root/
+deploy/local/pgdata/
+deploy/local/bin/
+*.pid
+
+# embed 占位目录：仅保留 .gitkeep（构建时填充静态产物）
+server/internal/webui/dist/*
+!server/internal/webui/dist/.gitkeep

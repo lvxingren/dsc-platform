@@ -1,0 +1,9 @@
+[Unit]
+Description=DSC 每日备份定时器（02:30）
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

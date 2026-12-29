@@ -1,0 +1,65 @@
+# 数据分类分级平台：postgres + api + worker×2 + web
+# 用法：cp .env.example .env && 填好密钥后 docker compose up -d --build
+name: dsc-platform
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dsc
+      POSTGRES_USER: dsc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 设置 POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dsc -d dsc"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ../server
+    command: ["api"]
+    environment:
+      DSC_DATABASE_URL: postgres://dsc:${POSTGRES_PASSWORD}@postgres:5432/dsc?sslmode=disable
+      DSC_JWT_SECRET: ${DSC_JWT_SECRET:?至少 32 字符}
+      DSC_MASTER_KEY: ${DSC_MASTER_KEY:?64 位 hex，openssl rand -hex 32 生成}
+      DSC_ADMIN_PASSWORD: ${DSC_ADMIN_PASSWORD:-}
+      DSC_ALLOWED_ORIGINS: ${DSC_ALLOWED_ORIGINS:-http://localhost:3000}
+      DSC_REPORT_DIR: /home/dsc/reports
+    volumes:
+      - reports:/home/dsc/reports
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: ../server
+    command: ["worker"]
+    environment:
+      DSC_DATABASE_URL: postgres://dsc:${POSTGRES_PASSWORD}@postgres:5432/dsc?sslmode=disable
+      DSC_MASTER_KEY: ${DSC_MASTER_KEY}
+    deploy:
+      replicas: ${WORKER_REPLICAS:-2}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ../web
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  reports:

@@ -1,0 +1,41 @@
+# CI 流水线示例（GitHub Actions）：打 tag 自动构建双架构一体化单包并发布 Release。
+# 落地: 复制为 .github/workflows/release.yml；GitLab CI 可按相同步骤翻译。
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 构建一体化单包（export + embed + 静态二进制）
+        run: bash deploy/binary/build.sh ${GITHUB_REF_NAME} ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsc-${{ github.ref_name }}-linux-${{ matrix.arch }}
+          path: dist/*.tar.gz
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz

@@ -1,0 +1,9 @@
+[Unit]
+Description=DSC 健康检查定时器（每 5 分钟）
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

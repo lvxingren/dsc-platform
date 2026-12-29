@@ -1,0 +1,7 @@
+[Unit]
+Description=DSC 每日备份（pg_dump + reports + env）
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/opt/dsc/backup.env
+ExecStart=/bin/bash /opt/dsc/auto/backup.sh

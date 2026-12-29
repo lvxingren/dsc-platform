@@ -1,0 +1,22 @@
+[Unit]
+Description=DSC 数据分类分级平台 一体化（UI + API + Open API + worker 单进程）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dsc
+Group=dsc
+WorkingDirectory=/opt/dsc
+EnvironmentFile=-/opt/dsc/dsc.env
+ExecStart=/opt/dsc/dsc
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/dsc/reports
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
