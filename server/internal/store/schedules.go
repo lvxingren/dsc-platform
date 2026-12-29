@@ -9,24 +9,24 @@ import (
 // Schedule 定时扫描计划：到点自动创建扫描任务。
 // kind=interval 每 interval_minutes 分钟；kind=daily 每天 daily_time（HH:MM，服务器本地时区）。
 type Schedule struct {
-	ID             int64      `json:"id"`
-	DataSourceID   int64      `json:"datasource_id"`
-	Name           string     `json:"name"`
-	Kind           string     `json:"kind"`
-	IntervalMinutes int       `json:"interval_minutes"`
-	DailyTime      string     `json:"daily_time"`
-	DBInclude      string     `json:"db_include"`
-	DBExclude      string     `json:"db_exclude"`
-	EnableSampling bool       `json:"enable_sampling"`
-	SampleRows     int        `json:"sample_rows"`
-	MinConfidence  float64    `json:"min_confidence"`
-	Enabled        bool       `json:"enabled"`
-	LastRunAt      *time.Time `json:"last_run_at"`
-	NextRunAt      time.Time  `json:"next_run_at"`
-	LastTaskID     *int64     `json:"last_task_id"`
-	CreatedBy      string     `json:"created_by"`
-	CreatedAt      time.Time  `json:"created_at"`
-	UpdatedAt      time.Time  `json:"updated_at"`
+	ID              int64      `json:"id"`
+	DataSourceID    int64      `json:"datasource_id"`
+	Name            string     `json:"name"`
+	Kind            string     `json:"kind"`
+	IntervalMinutes int        `json:"interval_minutes"`
+	DailyTime       string     `json:"daily_time"`
+	DBInclude       string     `json:"db_include"`
+	DBExclude       string     `json:"db_exclude"`
+	EnableSampling  bool       `json:"enable_sampling"`
+	SampleRows      int        `json:"sample_rows"`
+	MinConfidence   float64    `json:"min_confidence"`
+	Enabled         bool       `json:"enabled"`
+	LastRunAt       *time.Time `json:"last_run_at"`
+	NextRunAt       time.Time  `json:"next_run_at"`
+	LastTaskID      *int64     `json:"last_task_id"`
+	CreatedBy       string     `json:"created_by"`
+	CreatedAt       time.Time  `json:"created_at"`
+	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
 const scheduleCols = `id, datasource_id, name, kind, interval_minutes, daily_time,

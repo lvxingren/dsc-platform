@@ -11,19 +11,19 @@ import (
 
 // CustomRule 用户自定义规则（持久化定义 + 启停）。
 type CustomRule struct {
-	ID          int64  `json:"id"`
-	RuleID      string `json:"rule_id"`
-	Name        string `json:"name"`
-	Category    string `json:"category"`
-	SensitivePI bool   `json:"sensitive_pi"`
-	Level       int    `json:"level"`
-	NameRegex   string `json:"name_regex"`
+	ID          int64    `json:"id"`
+	RuleID      string   `json:"rule_id"`
+	Name        string   `json:"name"`
+	Category    string   `json:"category"`
+	SensitivePI bool     `json:"sensitive_pi"`
+	Level       int      `json:"level"`
+	NameRegex   string   `json:"name_regex"`
 	CommentKws  []string `json:"comment_keywords"`
-	ValueRegex  string `json:"value_regex"`
-	Enabled     bool   `json:"enabled"`
-	CreatedBy   string `json:"created_by"`
-	CreatedAt   string `json:"created_at"`
-	UpdatedAt   string `json:"updated_at"`
+	ValueRegex  string   `json:"value_regex"`
+	Enabled     bool     `json:"enabled"`
+	CreatedBy   string   `json:"created_by"`
+	CreatedAt   string   `json:"created_at"`
+	UpdatedAt   string   `json:"updated_at"`
 }
 
 // Def 转引擎定义。

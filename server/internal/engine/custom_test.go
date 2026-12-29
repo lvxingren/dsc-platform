@@ -92,7 +92,7 @@ func TestCustomRuleMatch(t *testing.T) {
 	}
 	// 仅内容正则（无元数据信号）也可发现，但需人工复核
 	res3, _ := TestCustomRule(CustomTestInput{
-		Rule: CustomRuleDef{Name: "z", Category: "其他个人信息", Level: 2, ValueRegex: `EMP\d{6}`},
+		Rule:      CustomRuleDef{Name: "z", Category: "其他个人信息", Level: 2, ValueRegex: `EMP\d{6}`},
 		FieldName: "misc", Samples: []string{"EMP000001", "EMP000002", "EMP000003", "EMP000004"},
 	})
 	if !res3.Matched || res3.Status != "待人工复核" {

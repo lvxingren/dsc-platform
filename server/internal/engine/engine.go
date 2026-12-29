@@ -69,20 +69,20 @@ func minInt(a, b int) int {
 
 // Hit 单规则命中结果。
 type Hit struct {
-	Rule             *Rule
-	NameHit          bool
-	CommentHit       bool
-	TypeHit          bool
-	SampleRows       int
-	ContentHits      int
-	ContentRate      float64
+	Rule              *Rule
+	NameHit           bool
+	CommentHit        bool
+	TypeHit           bool
+	SampleRows        int
+	ContentHits       int
+	ContentRate       float64
 	CheckdigitChecked int
 	CheckdigitPassed  int
-	CheckdigitRate   *float64
-	Confidence       float64
-	Status           string
-	Fragments        []string
-	Grade            *Grade
+	CheckdigitRate    *float64
+	Confidence        float64
+	Status            string
+	Fragments         []string
+	Grade             *Grade
 }
 
 // Evidence 证据串，与原型口径一致。
@@ -344,12 +344,12 @@ func BuildManifestWithRules(rules []Rule, tables []Table, samples map[SampleKey]
 				GBL1: top.Rule.GBL1, GBL2: top.Rule.GBL2, SensitivePI: top.Rule.SensitivePI,
 				GBLevel: top.Grade.GBLevel, GBGeneralLevel: top.Grade.GBGeneralLevel,
 				JRT0197Level: top.Grade.JRT0197Level, FloorBasis: top.Grade.FloorBasis,
-				Confidence: math.RoundToEven(top.Confidence*100) / 100,
-				Status:     top.Status,
-				Evidence:   top.Evidence(),
-				Fragments:  strings.Join(top.Fragments, " | "),
+				Confidence:   math.RoundToEven(top.Confidence*100) / 100,
+				Status:       top.Status,
+				Evidence:     top.Evidence(),
+				Fragments:    strings.Join(top.Fragments, " | "),
 				Alternatives: strings.Join(alt, "；"),
-				Basis:      top.Rule.Basis + "；" + top.Grade.Basis,
+				Basis:        top.Rule.Basis + "；" + top.Grade.Basis,
 			})
 		}
 	}
